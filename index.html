@@ -128,6 +128,9 @@ body[data-mode="dark"] :is(th,tbody tr:hover,.card.fields>.between){background:#
 body[data-mode="dark"] :is(.tabbar button,.navbtn:not(.sel),.ghost,.who,.link){background:transparent}
 body[data-mode="dark"] .primary{color:#06201d}
 @media print{.tabbar,.ruler{display:none!important}.people{display:block}.person{break-inside:avoid}}
+#lock{position:fixed;inset:0;z-index:30;background:var(--nav);display:grid;place-items:center;padding:18px;overflow:auto}
+#lock .card{width:min(100%,380px)}#lock .brand{color:#fff;background:var(--nav);border-radius:14px;padding:16px}
+@media print{#lock{display:none}}
 </style><!-- Noto Sans Arabic
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Noto
@@ -816,6 +819,49 @@ render=function(){
  const on=$('.ruler .on');if(on){const r=on.parentElement;if(at!==undefined)r.scrollLeft=at;else on.scrollIntoView({inline:'center',block:'nearest'})}
 };
 try{document.body.dataset.mode=localStorage.getItem(key+'-mode')||''}catch(e){}
-render();if(!demo&&auth.key)sync();
+// ===== قفل الجهاز برمز من ٤ أرقام (قفل شاشة محلي، ليس بديلاً عن المفتاح) =====
+const PIN=key+'-pin';
+const pinGet=()=>{try{return JSON.parse(localStorage.getItem(PIN)||'null')}catch(e){return null}};
+const pinPut=v=>localStorage.setItem(PIN,JSON.stringify(v));
+const sha=async t=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
+function lockClose(){$('#lock')?.remove();$('#app').inert=false;$('#app').style.visibility='';$('#toast').style.display=''}
+function lockShow(mode,msg=''){
+ lockClose();if(dialog.open)dialog.close();$('#app').inert=true;$('#app').style.visibility='hidden';$('#toast').style.display='none';
+ const long=mode==='key',title={set:'اختر رمزاً من ٤ أرقام',open:'أدخل الرمز',key:'أدخل المفتاح الطويل'}[mode];
+ const box=(id,t)=>'<input id="'+id+'" type="password" aria-label="'+t+'" placeholder="'+t+'" autocomplete="off" '+(long?'':'inputmode="numeric" maxlength="4" style="text-align:center;font-size:30px;letter-spacing:12px"')+'>';
+ document.body.insertAdjacentHTML('beforeend','<div id="lock"><form class="card stack">'+brand()+'<h2>'+title+'</h2>'+box('pin1',long?'المفتاح':'الرمز')+(mode==='set'?box('pin2','أعد الرمز'):'')+'<p class="muted" role="alert">'+esc(msg)+'</p><button type="submit" class="primary">'+(mode==='set'?'حفظ الرمز':'فتح')+'</button>'+(long?'<button type="button" class="link" id="wipe">مسح بيانات هذا الجهاز</button>':'')+'</form></div>');
+ $('#pin1').focus();
+ $('#lock form').onsubmit=async e=>{
+  e.preventDefault();const v=$('#pin1').value.trim(),p=pinGet();
+  if(mode==='set'){
+   const a=num(v);if(!/^\d{4}$/.test(a))return lockShow('set','الرمز أربعة أرقام');
+   if(a!==num($('#pin2').value.trim()))return lockShow('set','الرمزان غير متطابقين');
+   const salt=crypto.randomUUID();pinPut({salt,hash:await sha(salt+a),keyHash:await sha(auth.key),tries:0});return lockClose();
+  }
+  if(!p)return lockClose();
+  if(mode==='open'){
+   p.tries++;pinPut(p);
+   if(await sha(p.salt+num(v))===p.hash){p.tries=0;pinPut(p);return lockClose()}
+   if(p.tries<5)return lockShow('open','رمز غير صحيح. بقي '+(5-p.tries)+' محاولات');
+   pinPut({keyHash:p.keyHash,url:p.url,locked:true});localStorage.removeItem(key+'-session');auth={};
+   return lockShow('key','تجاوزت المحاولات. أدخل المفتاح الطويل. التعديلات غير المرسلة محفوظة');
+  }
+  if(await sha(v)!==p.keyHash)return lockShow('key','المفتاح غير صحيح');
+  const url=state?.url||p.url||'';auth={key:v,url:p.url||url};localStorage.setItem(key+'-session',JSON.stringify(auth));localStorage.removeItem(PIN);lockShow('set');sync();
+ };
+ const wipe=$('#wipe');if(wipe)wipe.onclick=()=>{if(window.confirm('ستُحذف نسخة هذا الجهاز وأي تعديلات غير مرسلة. متابعة؟')){localStorage.removeItem(PIN);localStorage.removeItem(key);localStorage.removeItem(key+'-session');location.reload()}};
+}
+const unpinnedRender=render;
+render=function(){unpinnedRender();if(!demo&&D&&auth.key&&!pinGet()&&!$('#lock'))lockShow('set')};
+function lockNow(){
+ const p=pinGet();if(!p)return;
+ if(p.locked)return lockShow('key','أدخل المفتاح الطويل');
+ if(!auth.key){localStorage.removeItem(PIN);return}
+ if(p.url!==auth.url){p.url=auth.url;pinPut(p)}
+ lockShow('open');
+}
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now()}else if(hiddenAt&&Date.now()-hiddenAt>60000&&!$('#lock'))lockNow()});
+if(!demo)lockNow();render();if(!demo&&auth.key)sync();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");</script></body></html>
