@@ -89,6 +89,45 @@ dialog .stack{gap:15px}dialog h2{font-size:20px}dialog header{padding:0 0 12px;m
 body[data-tone="green"]{--p:#087b71;--g:#338dc2}body[data-tone="brick"]{--p:#a65032}body[data-tone="wine"]{--p:#8c304a}
 @media(max-width:620px){.card.fields>.between{flex-direction:column;gap:1px;align-items:stretch;padding:8px;background:#f7f8fc;border-radius:9px;text-align:center}.card.fields>.between span{color:var(--muted);font-size:14px}.card.fields>.between b{white-space:nowrap}.fields{gap:8px}}
 
+/* v5 «المخطط» */
+:root{--p:#0f766e;--nav:#0d2b36;--text:#10262e;--muted:#5b6f76;--bg:#f3f6f4;--line:#dfe7e4;--g:#2563a8;--a:#d98a1f;--red:#c93c52;--amber:#f0b24b}
+body{background:var(--bg) linear-gradient(#0f766e0d 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(#0f766e0d 1px,transparent 1px),linear-gradient(90deg,#0f766e0d 1px,transparent 1px);background-size:28px 28px}
+aside{background:linear-gradient(#0d2b36,#081c24)}.brand>svg{background:var(--amber);color:#0d2b36;box-shadow:none}
+.navbtn.sel{background:var(--amber);color:#0d2b36;box-shadow:none}.art{opacity:.5;filter:hue-rotate(-70deg)}
+button:hover{background:#e6f3f1}.primary,.primary:hover{background:var(--p)}
+.card{border-radius:14px;box-shadow:0 6px 18px #0d2b360d}
+.ruler{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ruler button{flex:none;width:52px;height:58px;flex-direction:column;gap:2px;padding:0;border-radius:12px;position:relative}
+.ruler button small{font-size:11px;line-height:1.2}.ruler button b{font-size:19px;line-height:1.2}
+.ruler button.done::after{content:"";position:absolute;bottom:5px;width:18px;height:3px;border-radius:3px;background:var(--p)}
+.ruler button.on,.ruler button.on:hover{background:var(--nav);border-color:var(--nav);color:#fff}.ruler button.on small{color:var(--amber)}.ruler button.on::after{background:var(--amber)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.ring{--v:0;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--p) calc(var(--v)*1%),var(--line) 0)}
+.ring span{width:88px;height:88px;border-radius:50%;background:white;display:grid;place-content:center;text-align:center;font:700 24px Arial}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:8px}
+.tiles button{flex-direction:column;gap:0;padding:8px 4px;font-size:12.5px;border-radius:12px;border-bottom:4px solid var(--c)}
+.tiles button b{font:700 24px/1.3 Arial;color:var(--c)}
+.tiles button.selected{background:var(--nav);border-color:var(--c);color:#fff}.tiles button.selected b{color:#fff}
+.people{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.person{background:white;border:1px solid var(--line);border-inline-start:6px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px;min-width:0}
+.person[data-att="ح"]{border-inline-start-color:var(--p)}.person[data-att="غ"]{border-inline-start-color:var(--red)}.person[data-att="إ"]{border-inline-start-color:var(--a)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{min-height:44px;font-size:15px}
+.seg .on-ح,.seg .on-ح:hover{background:var(--p);border-color:var(--p);color:#fff}.seg .on-غ,.seg .on-غ:hover{background:var(--red);border-color:var(--red);color:#fff}.seg .on-إ,.seg .on-إ:hover{background:var(--a);border-color:var(--a);color:#fff}
+.marks{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.marks .grade{min-width:52px}.marks>.link{margin-inline-start:auto}
+.wkrow>b{white-space:nowrap;font-size:14px}.wkrow{display:grid;grid-template-columns:74px minmax(180px,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:620px){.wkrow{grid-template-columns:66px 1fr}.wkrow .marks{grid-column:1/-1}.people{grid-template-columns:1fr}.hero{grid-template-columns:1fr;justify-items:center}.tiles{width:100%;grid-template-columns:repeat(4,1fr)}}
+.tabbar{display:none}
+@media(max-width:820px){.tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;background:var(--nav);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:3}
+.tabbar button{flex-direction:column;gap:2px;border:0;background:transparent;color:#b9cdd2;font-size:11.5px;padding:5px 0}.tabbar button.sel{color:var(--amber)}.tabbar button:hover{background:transparent;color:#fff}
+.content{padding-bottom:92px}#toast{bottom:86px}}
+body[data-mode="dark"]{--text:#e6f0ee;--muted:#9bb0b4;--bg:#0a171d;--line:#24404a;--p:#2bb3a3;--red:#ef6b7f;--g:#6aa8ea;color-scheme:dark}
+body[data-mode="dark"] :is(.card,.person,dialog,main>header,button:not(.primary):not(.selected):not(.on-ح):not(.on-غ):not(.on-إ):not(.navbtn):not(.on),input,textarea,.ring span,.search,#results,.sticky td:first-child,.sticky th:first-child){background-color:#112630;border-color:var(--line);color:var(--text)}
+body[data-mode="dark"] select{background-color:#112630;color:var(--text);border-color:var(--line)}
+body[data-mode="dark"] :is(th,tbody tr:hover,.card.fields>.between){background:#17323d}body[data-mode="dark"] :is(th,td){border-color:var(--line)}
+body[data-mode="dark"] :is(.tabbar button,.navbtn:not(.sel),.ghost,.who,.link){background:transparent}
+body[data-mode="dark"] .primary{color:#06201d}
+@media print{.tabbar,.ruler{display:none!important}.people{display:block}.person{break-inside:avoid}}
 </style><!-- Noto Sans Arabic
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Noto
@@ -724,6 +763,59 @@ if(!demo){
  window.addEventListener('beforeunload',e=>{if(state?.queue.length){e.preventDefault();e.returnValue=''}});
 }
 try{document.body.dataset.tone=localStorage.getItem(key+'-tone')||''}catch(e){}
+// ===== v5 «المخطط» =====
+function ruler(){
+ return '<div class="ruler" role="group" aria-label="الأسابيع">'+weeks().map(w=>{
+  const done=active().some(x=>!omitted(x,w)&&record(x,w).att);
+  return '<button type="button" data-a="wsel:'+w+'" class="'+(w===week?'on ':'')+(done?'done':'')+'" aria-pressed="'+(w===week)+'"><small>أسبوع</small><b>'+w+'</b></button>'}).join('')+'</div>';
+}
+function seg(x,w){
+ const r=record(x,w);
+ return '<div class="seg">'+[['ح','حاضر'],['غ','غائب'],['إ','إجازة']].map(([v,n])=>btn('wk:'+x.id+':'+v+':'+w,n,r.att===v?'on-'+v:'','','aria-pressed="'+(r.att===v)+'"')).join('')+'</div>';
+}
+function marksLine(x,w){
+ const r=record(x,w);
+ return '<div class="marks">تمرين '+scoreButton(x,'ex',w)+' واجب '+scoreButton(x,'hw',w)+btn('wnote:'+x.id+':'+w,r.note?'ملاحظة ✓':'ملاحظة','link')+skipButton(x,w)+'</div>';
+}
+const tableRoster=roster;
+roster=function(){
+ if(tab!=='week'||filter==='off')return tableRoster();
+ const l=shown(),done=record;
+ return l.length?'<div class="people">'+l.map(x=>{const c=cs(x.id),r=record(x);
+  return '<article class="person" data-att="'+esc(r.att||'')+'"><div class="between">'+who(x,'المجموعة '+x.group+(c.absent?' · غياب '+c.absent:''))+(c.warn?badge(c.warn,'bad'):'')+'</div>'+seg(x,week)+marksLine(x,week)+'</article>'}).join('')+'</div>':empty('لا توجد سجلات مطابقة');
+};
+views.week=function(){
+ const t=stats(active(),week),all=isAllOff(D.settings,week),g=group!=='*'&&groupSkipped(D.settings,group,week),pc=t.n?Math.round((t.n-t.u)*100/t.n):0;
+ const tiles=[['all','المشمولون',t.n,'var(--g)'],['none','بلا تسجيل',t.u,'var(--a)'],['ح','حاضر',t.p,'var(--p)'],['غ','غائب',t.a,'var(--red)'],['إ','إجازة',t.e,'#8b5cb6'],['need','تقييم ناقص',t.need,'#b7791f'],['off','مستبعد',active().length-t.n,'#7b8a90']];
+ return ruler()+'<section id="weeklyTools" class="card stack"><div class="hero"><div class="ring" style="--v:'+pc+'" role="img" aria-label="اكتمل تسجيل '+pc+'%"><span>'+pc+'%</span></div><div class="stack"><h2>'+esc(dict(D.settings.topics)[week]||'الأسبوع '+week)+'</h2><div class="tiles">'+tiles.map(([f,n,c,col])=>'<button type="button" data-a="filter:'+f+'" class="'+(filter===f?'selected':'')+'" style="--c:'+col+'"><b>'+c+'</b>'+n+'</button>').join('')+'</div></div></div>'+
+ '<div class="wrap">'+search()+'<div class="actions">'+(t.u&&['all','none'].includes(filter)?btn('all','✓ تسجيل الباقين حضوراً','primary'):'')+btn('topic','موضوع الأسبوع','','pen')+btn('scope','استبعاد الأسبوع',all||g?'amb':'','calendar')+'</div></div></section><section id="roster">'+roster()+'</section>';
+};
+const oldProfile=views.profile;
+views.profile=function(){
+ const x=by(sid),html=oldProfile(),cut=html.lastIndexOf('<section class="card stack">');
+ return html.slice(0,cut)+'<section class="card"><h2>كل الأسابيع · إدخال مباشر</h2>'+weeks().map(w=>'<div class="wkrow"><b>أسبوع '+w+'</b>'+(omitted(x,w)?'<div>'+badge('مستبعد · '+why(x,w),'amb')+'</div><div class="marks">'+skipButton(x,w)+'</div>':seg(x,w)+marksLine(x,w))+'</div>').join('')+'</section>';
+};
+const oldAction=action;
+action=async function(a){
+ const [k,id,v,w]=a.split(':');
+ if(k==='wsel'){week=+id;filter='all';render();return}
+ if(k==='mode5'){const m=document.body.dataset.mode==='dark'?'':'dark';document.body.dataset.mode=m;try{localStorage.setItem(key+'-mode',m)}catch(e){}return}
+ if(k==='wk'){const x=by(id),n=+w;check(!omitted(x,n),'الأسبوع مستبعد');edit([weekly(id,{att:record(x,n).att===v?'':v},n)],'الحضور · '+x.name+' · الأسبوع '+n);return}
+ if(k==='wnote'){const x=by(id),n=+v;modal(x.name+' · الأسبوع '+n,field('note','ملاحظة',record(x,n).note)+btn('wsave:'+id+':'+n,'حفظ','primary'));return}
+ if(k==='wsave'){const x=by(id);edit([weekly(id,{note:$('#note').value.trim()},+v)],'ملاحظة · '+x.name);dialog.close();return}
+ return oldAction(a);
+};
+const oldRender=render;
+render=function(){
+ const at=$('.ruler')?.scrollLeft;
+ oldRender();
+ if(!D)return;
+ if(tab==='week')$('#week')?.remove();
+ $('header .actions')?.insertAdjacentHTML('beforeend','<button type="button" class="ghost" data-a="mode5" aria-label="الوضع الليلي">◐</button>');
+ $('main').insertAdjacentHTML('beforeend','<nav class="tabbar">'+[['home','الرئيسية','home'],['week','الحضور','att'],['students','الطلبة','people'],['exam','الامتحانات','pen']].map(([k,t,i])=>btn('go:'+k,t,(tab===k?'sel':''),i)).join('')+btn('menu','المزيد','','menu')+'</nav>');
+ const on=$('.ruler .on');if(on){const r=on.parentElement;if(at!==undefined)r.scrollLeft=at;else on.scrollIntoView({inline:'center',block:'nearest'})}
+};
+try{document.body.dataset.mode=localStorage.getItem(key+'-mode')||''}catch(e){}
 render();if(!demo&&auth.key)sync();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");</script></body></html>
